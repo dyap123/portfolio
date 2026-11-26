@@ -1,18 +1,18 @@
 {
-  "date": "2026-11-05",
+  "date": "2026-11-26",
   "overview": {
     "file": "overview-montage.mp4",
     "poster": "overview-montage-poster.jpg",
     "build": "tools/build_overview_montage.py",
-    "description": "Construction-only first row, then enlarged steel and foundation model timelines on alternating sides among field clips. No baked montage captions. Whole video frames fit with white gutters; illustrative-date and concept provenance appears outside the montage.",
+    "description": "Two construction rows lead, including dawn wall-walk and two wall-pour POV excerpts, followed by unchanged-size steel and foundation model timelines alternating sides among field clips. Whole frames with white gutters, no baked captions; model dates and concept provenance appear outside the montage.",
     "duration_seconds": 12,
     "width": 1600,
-    "height": 1500,
+    "height": 1920,
     "fps": 24,
     "audio": false,
     "encoding": "H.264 CRF27 / yuv420p / faststart",
-    "version": "models2",
-    "bytes": 6197433
+    "version": "pours1",
+    "bytes": 7324644
   },
   "field_and_visits": {
     "sources": [
@@ -23,14 +23,17 @@
       "assets/media/night-pour-2.mp4",
       "assets/media/grade-beam.mp4",
       "assets/photos/journey/07-field/excavator.mp4",
-      "assets/media/future-concept.mp4"
+      "assets/media/future-concept.mp4",
+      "assets/media/wall-walk-dawn.mp4",
+      "assets/media/wall-pour-1.mp4",
+      "assets/media/wall-pour-2.mp4"
     ],
     "provenance": [
       "assets/field-details/manifest.json",
       "assets/research-media/manifest.json",
       "assets/media/manifest.json"
     ],
-    "note": "Previously published portfolio sources. Start offsets and tile layout are defined in the build script."
+    "note": "Previously published portfolio footage plus three silent wall-pour excerpts. Original filenames and excerpt windows are in assets/media/manifest.json; montage offsets and tile layout are in the build script. In this montage only, pile-cap exit loops 0\u20134 s, Olympic and Hill loops 13\u201318 s and night pour 1 loops 1.5\u20134 s to avoid views toward faces; standalone files are unchanged."
   },
   "jobsite_photos": {
     "source_manifest": "assets/research-media/manifest.json",

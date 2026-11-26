@@ -85,7 +85,7 @@
 
 /* Field evidence leads; broad drawings keep the actual details legible. */
 .hero-film:has(.overview-montage){max-width:1300px}
-.grid-film.overview-montage{aspect-ratio:1600/1500}
+.grid-film.overview-montage{aspect-ratio:1600/1920}
 .field-experience,.export-feature{width:min(1300px,calc(100% - 64px))}
 .field-experience .field-carousel{max-width:none}
 .field-experience .field-pair{grid-template-columns:minmax(240px,3fr) minmax(0,9fr);gap:36px}

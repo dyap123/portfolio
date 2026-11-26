@@ -6,6 +6,64 @@ then `git log`, then the harness task files named below.
 
 ---
 
+## 2026-11-26 — Three wall-pour POV clips in the overview (Codex developer; Claude reviews)
+
+**Brief and scope.** `harness-pov-clips.md` assigns Codex to build and Claude to
+review on `feat/pour-pov-clips`. All edits are in this worktree; no commit, push or
+publish. Other homepage sections are unchanged. This branch's DEVLOG did not
+contain the referenced November 11 wrap-up; that entry was read in `~/portfolio`
+for its whole-frame, silent, single-stream and illustrative-model-date constraints.
+
+**New media.** Originals remain outside the repo in
+`~/portfolio-pov-clips-build/src/`; no source MOV was copied here. The three upright
+portrait HEVC sources have no rotation metadata. New MP4/JPG pairs are under
+`assets/media/`, with source filenames, excerpt windows, poster seconds and output
+probes in `manifest.json`:
+- `wall-walk-dawn`: `video-18909_singular_display.MOV`, 0–4 s. The steady walk shows
+  wall forms, dawn sky and pump boom before the larger sideways pan.
+- `wall-pour-1`: `video-18923_singular_display.MOV`, 14–19 s. A steadier view along the
+  shoring and fresh concrete, with a gloved hand on the form; stops before the turn
+  toward a worker's face around 20 s.
+- `wall-pour-2`: `video-18930_singular_display.MOV`, 7.5–12.5 s. A sustained downward
+  view through the forms shows fresh concrete and timber bracing; helmet/back only
+  when a worker enters the edge. Avoids the later rapid tilts.
+
+All excerpts run at native speed, H.264 CRF24 / yuv420p / 24 fps / faststart, with
+audio and source metadata stripped. Width is 576 px (dawn 766 px tall; pours 770).
+Poster seconds 1, 2 and 2 are relative to the encoded excerpts.
+
+**Montage.** `tools/build_overview_montage.py` now adds a second field row with all
+three excerpts, retaining both model tiles at 960×540. The final montage is
+1600×1920, 12 s, 24 fps, one silent H.264 stream, CRF27 / yuv420p / faststart,
+**7,324,644 bytes**. Whole frames fit with white gutters. Review of the first build
+caught faces in existing visit/pile-cap footage, so montage-only windows now loop
+Olympic and Hill 13–18 s, pile-cap exit 0–4 s, and night pour 1 1.5–4 s; standalone
+files remain unchanged. The manifest records the new sources, size and `pours1`
+version. `index.html` bumps montage/poster/stylesheet cache keys, describes the new
+POV clips and declares video dimensions; the montage CSS reserves the same ratio.
+
+**Validation.** Final frames at 0, 3, 6 and 9 s were rendered and visually checked:
+whole frames, upright, white gutters, no discernible faces. New excerpts were also
+reviewed at half-second intervals. ffprobe and MP4 atom checks confirmed one video
+stream, no audio, 24 fps, yuv420p, correct durations/dimensions and moov before mdat.
+Headless Chrome served by `python3 -m http.server` checked 1440, 820 and 390 px:
+poster loads while reduced motion leaves video unloaded, manual play/pause works,
+normal autoplay and offscreen pause work, no horizontal overflow, and identical
+poster/video boxes (no layout shift). No runtime errors or failed HTTP responses.
+Screenshots: `/private/tmp/portfolio-pov-{1440,820,390}-{poster,video}.png`; frame
+renders, browser results and scratch QA scripts: `/private/tmp/portfolio-pov-review/`.
+`node tools/check_refs.mjs` passes for all 10 pages; JavaScript syntax, Python AST
+and `git diff --check` pass. Existing clip manifest entries and the rest of the
+homepage body were checked against HEAD and are unchanged.
+
+**Harness limit.** `oy task show pov-clips` found no shared-queue task. `oy check`
+targets `~/openyap-infra`, not this portfolio; it hit unrelated sandbox failures
+(writing `tests/_tmp_pdfsheet` and opening a test localhost listener) and was
+stopped. No full harness pass is claimed. Portfolio checks above passed; Claude's
+independent review remains pending.
+
+---
+
 ## 2026-11-02 — Break automation, steel spreadsheets, detailing beside the field notes (Claude)
 
 **Asked (verbatim):** "pick up on fixing my website since we ran out of codex credits - also i don't see
